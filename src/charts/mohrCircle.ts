@@ -35,11 +35,11 @@ export function createMohrCircle(container: HTMLElement, state: AppState) {
   // Axis labels
   g.append('text')
     .attr('x', SIZE - MARGIN + 8).attr('y', SIZE / 2 + 4)
-    .attr('font-size', '12px').attr('fill', '#666').attr('font-weight', '600')
+    .attr('font-size', '13px').attr('fill', '#666').attr('font-weight', '600')
     .text('σ');
   g.append('text')
     .attr('x', SIZE / 2 + 8).attr('y', MARGIN - 10)
-    .attr('font-size', '12px').attr('fill', '#666').attr('font-weight', '600')
+    .attr('font-size', '13px').attr('fill', '#666').attr('font-weight', '600')
     .text('τ ↓');
 
   // Grid lines
@@ -65,31 +65,31 @@ export function createMohrCircle(container: HTMLElement, state: AppState) {
   // Reference points X and Y
   const dotX = g.append('circle').attr('r', 5).attr('fill', '#2563eb').attr('stroke', '#fff').attr('stroke-width', 1.5);
   const dotY = g.append('circle').attr('r', 5).attr('fill', '#e8590c').attr('stroke', '#fff').attr('stroke-width', 1.5);
-  const labelX = g.append('text').attr('font-size', '11px').attr('font-weight', '700').attr('fill', '#2563eb');
-  const labelY = g.append('text').attr('font-size', '11px').attr('font-weight', '700').attr('fill', '#e8590c');
+  const labelX = g.append('text').attr('font-size', '12px').attr('font-weight', '700').attr('fill', '#2563eb').style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round');
+  const labelY = g.append('text').attr('font-size', '12px').attr('font-weight', '700').attr('fill', '#e8590c').style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round');
 
   // Current point (θ slider)
   const dotTh = g.append('circle').attr('r', 7).attr('fill', 'var(--accent-purple)').attr('stroke', '#fff').attr('stroke-width', 2);
-  const labelTh = g.append('text').attr('font-size', '11px').attr('font-weight', '700').attr('fill', 'var(--accent-purple)');
+  const labelTh = g.append('text').attr('font-size', '12px').attr('font-weight', '700').attr('fill', 'var(--accent-purple)').style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round');
   const radialLine = g.append('line').attr('stroke', 'var(--accent-purple)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,2').attr('marker-end', 'url(#mc-arrow)');
   const angleArc2 = g.append('path').attr('fill', 'none').attr('stroke', 'var(--accent-purple)').attr('stroke-width', 1.2).attr('stroke-dasharray', '3,2');
-  const angleLabel2 = g.append('text').attr('font-size', '10px').attr('fill', 'var(--accent-purple)').attr('font-weight', '600');
+  const angleLabel2 = g.append('text').attr('font-size', '11px').attr('fill', 'var(--accent-purple)').attr('font-weight', '600').style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round');
 
   // Principal stress markers
   const dotS1 = g.append('circle').attr('r', 4).attr('fill', 'none').attr('stroke', '#16a34a').attr('stroke-width', 2).attr('stroke-dasharray', '3,2');
   const dotS2 = g.append('circle').attr('r', 4).attr('fill', 'none').attr('stroke', '#16a34a').attr('stroke-width', 2).attr('stroke-dasharray', '3,2');
-  const labelS1 = g.append('text').attr('font-size', '10px').attr('fill', '#16a34a').attr('font-weight', '600');
-  const labelS2 = g.append('text').attr('font-size', '10px').attr('fill', '#16a34a').attr('font-weight', '600');
+  const labelS1 = g.append('text').attr('font-size', '11px').attr('fill', '#16a34a').attr('font-weight', '600').style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round');
+  const labelS2 = g.append('text').attr('font-size', '11px').attr('fill', '#16a34a').attr('font-weight', '600').style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round');
 
   // τmax marker (top of circle)
   const dotTmax = g.append('circle').attr('r', 4).attr('fill', 'none').attr('stroke', '#e8590c').attr('stroke-width', 2).attr('stroke-dasharray', '3,2');
-  const labelTmax = g.append('text').attr('font-size', '10px').attr('fill', '#e8590c').attr('font-weight', '600');
+  const labelTmax = g.append('text').attr('font-size', '11px').attr('fill', '#e8590c').attr('font-weight', '600').style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round');
 
   // Convention note
   g.append('text')
     .attr('x', SIZE / 2).attr('y', SIZE - 8)
     .attr('text-anchor', 'middle')
-    .attr('font-size', '9px')
+    .attr('font-size', '10px')
     .attr('fill', '#aaa')
     .attr('font-style', 'italic')
     .text('Convención: τ positivo hacia abajo');
@@ -113,8 +113,8 @@ export function createMohrCircle(container: HTMLElement, state: AppState) {
     // Axes
     const xAxis = d3.axisBottom(xScale).ticks(6).tickFormat(d3.format('.0f'));
     const yAxis = d3.axisLeft(yScale).ticks(6).tickFormat(d3.format('.0f'));
-    xAxisG.attr('transform', `translate(0,${yScale(0)})`).call(xAxis);
-    yAxisG.attr('transform', `translate(${xScale(0)},0)`).call(yAxis);
+    xAxisG.attr('transform', `translate(0,${yScale(0)})`).call(xAxis).selectAll('text').style('font-size', '11px');
+    yAxisG.attr('transform', `translate(${xScale(0)},0)`).call(yAxis).selectAll('text').style('font-size', '11px');
 
     // Circle
     if (R > 0.5) {

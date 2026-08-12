@@ -44,10 +44,10 @@ export function createElementView(container: HTMLElement, state: AppState) {
   // Axis labels (fixed)
   root.append('text')
     .attr('x', SIZE / 2 - 28).attr('y', -6)
-    .attr('font-size', '11px').attr('fill', '#aaa').text('x');
+    .attr('font-size', '12px').attr('fill', '#aaa').text('x');
   root.append('text')
     .attr('x', 6).attr('y', -(SIZE / 2 - 26))
-    .attr('font-size', '11px').attr('fill', '#aaa').text('y');
+    .attr('font-size', '12px').attr('fill', '#aaa').text('y');
 
   // Angle arc
   const angleArc = root.append('path')
@@ -56,7 +56,7 @@ export function createElementView(container: HTMLElement, state: AppState) {
     .attr('stroke-width', 1.5)
     .attr('stroke-dasharray', '4,2');
   const angleLabel = root.append('text')
-    .attr('font-size', '11px')
+    .attr('font-size', '12px')
     .attr('fill', 'var(--accent-purple)')
     .attr('font-weight', '600');
 
@@ -73,11 +73,11 @@ export function createElementView(container: HTMLElement, state: AppState) {
     .attr('rx', 2);
 
   // Face labels
-  const fl = elemG.append('text').attr('font-size', '10px').attr('fill', '#999').attr('text-anchor', 'middle');
-  elemG.append('text').attr('x', 0).attr('y', HALF + 16).attr('font-size', '10px').attr('fill', '#999').attr('text-anchor', 'middle').text("+x'");
-  elemG.append('text').attr('x', 0).attr('y', -HALF - 8).attr('font-size', '10px').attr('fill', '#999').attr('text-anchor', 'middle').text("+y'");
-  elemG.append('text').attr('x', -HALF - 14).attr('y', 4).attr('font-size', '10px').attr('fill', '#999').attr('text-anchor', 'middle').text("-x'");
-  elemG.append('text').attr('x', HALF + 14).attr('y', 4).attr('font-size', '10px').attr('fill', '#999').attr('text-anchor', 'middle').text("−y'");
+  const fl = elemG.append('text').attr('font-size', '11px').attr('fill', '#999').attr('text-anchor', 'middle');
+  elemG.append('text').attr('x', 0).attr('y', HALF + 16).attr('font-size', '11px').attr('fill', '#999').attr('text-anchor', 'middle').text("+x'");
+  elemG.append('text').attr('x', 0).attr('y', -HALF - 8).attr('font-size', '11px').attr('fill', '#999').attr('text-anchor', 'middle').text("+y'");
+  elemG.append('text').attr('x', -HALF - 14).attr('y', 4).attr('font-size', '11px').attr('fill', '#999').attr('text-anchor', 'middle').text("-x'");
+  elemG.append('text').attr('x', HALF + 14).attr('y', 4).attr('font-size', '11px').attr('fill', '#999').attr('text-anchor', 'middle').text("−y'");
 
   // Helper: create line + label pair
   interface ArrowPair {
@@ -86,7 +86,7 @@ export function createElementView(container: HTMLElement, state: AppState) {
   }
   const arrow = (color: string): ArrowPair => ({
     line: elemG.append('line').attr('stroke', color).attr('stroke-width', 2.5) as any,
-    label: elemG.append('text').attr('font-size', '9.5px').attr('font-weight', '600').attr('fill', color) as any,
+    label: elemG.append('text').attr('font-size', '11px').attr('font-weight', '600').attr('fill', color).style('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', '3px').attr('stroke-linejoin', 'round') as any,
   });
 
   const sigR = arrow('#2563eb');
