@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Círculo de Mohr — Esfuerzo Plano Interactivo</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Círculo de Mohr — Esfuerzo Plano Interactivo</h1>
+    <p class="subtitle">Análisis de transformación de esfuerzos en dos dimensiones</p>
+  </header>
+
+  <div class="app-layout">
+    <aside class="panel-left">
+      <section class="card" id="sliders-section">
+        <h2>Parámetros de entrada</h2>
+        <div id="sliders-container"></div>
+      </section>
+      <section class="card" id="results-section">
+        <h2>Resultados calculados</h2>
+        <div id="results-container"></div>
+      </section>
+    </aside>
+
+    <main class="charts-area">
+      <div class="card chart-card chart-wide">
+        <h2>Esfuerzos en función del ángulo de rotación</h2>
+        <div id="angle-plot"></div>
+      </div>
+      <div class="chart-row">
+        <div class="card chart-card">
+          <h2>Elemento diferencial</h2>
+          <div id="element-view"></div>
+        </div>
+        <div class="card chart-card">
+          <h2>Círculo de Mohr</h2>
+          <div id="mohr-circle"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
